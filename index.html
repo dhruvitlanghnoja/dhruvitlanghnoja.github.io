@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,11 +7,13 @@
 
   <title>Dhruvit Langhnoja | Official Website</title>
 
-  <meta name="description" content="Official website of Dhruvit Langhnoja. Explore gaming,
-    technology, projects and social communities.">
+  <meta name="description" content="Official website of Dhruvit Langhnoja. Explore gaming, technology, projects and social communities.">
   <meta name="author" content="Dhruvit Langhnoja">
   <!-- Google Verification -->
   <meta name="google-site-verification" content="Y4Zllq8iOvBIksbtGZrV7Hkc0mnHSyWUrzS_kVa8L-U" />
+
+  <!-- Modern Google Font -->
+  <link href="https://googleapis.com" rel="stylesheet">
 
   <style>
     * {
@@ -24,35 +27,42 @@
     }
 
     body {
-      font-family: Arial, sans-serif;
+      font-family: 'Poppins', sans-serif;
       background: #080b16;
       color: white;
       line-height: 1.7;
     }
 
     header {
-      background: #101629;
+      background: rgba(16, 22, 41, 0.95);
       padding: 20px;
       text-align: center;
       border-bottom: 1px solid #293151;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
     }
 
     .logo {
-      font-size: 26px;
-      font-weight: bold;
+      font-size: 24px;
+      font-weight: 700;
       color: #60a5fa;
+      letter-spacing: 1px;
     }
 
     nav {
-      margin-top: 15px;
+      margin-top: 12px;
     }
 
     nav a {
-      color: white;
+      color: #e2e8f0;
       text-decoration: none;
-      margin: 8px;
+      margin: 0 12px;
       display: inline-block;
       font-size: 14px;
+      font-weight: 500;
+      transition: 0.3s;
     }
 
     nav a:hover {
@@ -62,23 +72,19 @@
     .hero {
       text-align: center;
       padding: 100px 20px;
-      background: linear-gradient(
-        135deg,
-        #080b16,
-        #151535,
-        #211044
-      );
+      background: linear-gradient(135deg, #080b16, #151535, #211044);
     }
 
     .hero h1 {
       font-size: clamp(32px, 6vw, 55px);
       color: #60a5fa;
-      text-shadow: 0 0 20px #2563eb;
+      text-shadow: 0 0 25px rgba(37, 99, 235, 0.6);
     }
 
     .hero h2 {
       color: #c084fc;
       margin: 15px 0;
+      font-weight: 500;
     }
 
     .hero p {
@@ -89,22 +95,30 @@
 
     .btn {
       display: inline-block;
-      padding: 12px 25px;
-      background: linear-gradient(
-        90deg,
-        #2563eb,
-        #9333ea
-      );
+      padding: 12px 26px;
+      background: linear-gradient(90deg, #2563eb, #9333ea);
       color: white;
       border-radius: 10px;
       text-decoration: none;
       margin: 12px 6px;
+      font-weight: 600;
       transition: 0.3s;
     }
 
     .btn:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 0 20px #7c3aed;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #60a5fa;
+      color: #60a5fa;
+    }
+
+    .btn-outline:hover {
+      background: rgba(96, 165, 250, 0.1);
+      box-shadow: 0 8px 20px rgba(96, 165, 250, 0.25);
     }
 
     section {
@@ -128,8 +142,14 @@
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 24px;
       margin-top: 30px;
+    }
+
+    .card-link {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
     }
 
     .card {
@@ -137,19 +157,30 @@
       border: 1px solid #293151;
       border-radius: 15px;
       padding: 30px;
-      width: 280px;
+      width: 290px;
       transition: 0.3s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .card:hover {
       transform: translateY(-8px);
       border-color: #a855f7;
-      box-shadow: 0 0 20px #402070;
+      box-shadow: 0 10px 25px rgba(168, 85, 247, 0.25);
     }
 
     .card h3 {
       color: #c084fc;
       margin-bottom: 12px;
+    }
+
+    .explore-text {
+      display: inline-block;
+      margin-top: 18px;
+      color: #60a5fa;
+      font-size: 14px;
+      font-weight: 600;
     }
 
     footer {
@@ -158,6 +189,7 @@
       padding: 25px;
       color: #94a3b8;
       font-size: 14px;
+      border-top: 1px solid #293151;
     }
   </style>
 </head>
@@ -193,7 +225,7 @@
     <br>
 
     <a class="btn" href="#about">About Me</a>
-    <a class="btn" href="#contact">Connect With Me</a>
+    <a class="btn btn-outline" href="#contact">Connect With Me</a>
   </div>
 
   <section id="about">
@@ -201,14 +233,10 @@
 
     <p>
       Hello! I'm Dhruvit Langhnoja.
-
       <br><br>
-
       I am an Electrical Engineering student
       and a passionate gaming content creator.
-
       <br><br>
-
       I enjoy exploring technology,
       learning programming and building
       creative digital projects.
@@ -220,15 +248,14 @@
 
     <div class="cards">
       <div class="card">
-        <h3>Dhruvit Gaming</h3>
-
-        <p>
-          Explore my gaming videos,
-          horror gameplay and exciting
-          gaming adventures.
-        </p>
-
-        <br>
+        <div>
+          <h3>Dhruvit Gaming</h3>
+          <p>
+            Explore my gaming videos,
+            horror gameplay and exciting
+            gaming adventures.
+          </p>
+        </div>
 
         <a class="btn"
            href="https://www.youtube.com/@Dhruvitgaming91"
@@ -244,50 +271,35 @@
 
     <div class="cards">
 
-      <div class="card">
-        <!-- Card 1: Technology Projects -->
-<a href="tech-projects.html" style="text-decoration: none; color: inherit; display: block;">
-    <div class="card">
-        <h3>Technology Projects</h3>
-        <p>My programming and technology learning journey.</p>
-    </div>
-</a>
-        <h3>Technology Projects</h3>
-        <p>
-          My programming and technology
-          learning journey.
-        </p>
-      </div>
+      <a class="card-link" href="tech-projects.html">
+        <div class="card">
+          <div>
+            <h3>Technology Projects</h3>
+            <p>My programming and technology learning journey.</p>
+          </div>
+          <span class="explore-text">Explore Projects →</span>
+        </div>
+      </a>
 
-      <div class="card">
-        <!-- Card 2: Gaming Content -->
-<a href="gaming-content.html" style="text-decoration: none; color: inherit; display: block;">
-    <div class="card">
-        <h3>Gaming Content</h3>
-        <p>Gaming videos and creative digital content.</p>
-    </div>
-</a>
-        <h3>Gaming Content</h3>
-        <p>
-          Gaming videos and creative
-          digital content.
-        </p>
-      </div>
+      <a class="card-link" href="gaming-content.html">
+        <div class="card">
+          <div>
+            <h3>Gaming Content</h3>
+            <p>Gaming videos and creative digital content.</p>
+          </div>
+          <span class="explore-text">Watch Videos →</span>
+        </div>
+      </a>
 
-      <div class="card">
-        <!-- Card 3: Future Projects -->
-<a href="future-projects.html" style="text-decoration: none; color: inherit; display: block;">
-    <div class="card">
-        <h3>Future Projects</h3>
-        <p>More exciting projects coming soon.</p>
-    </div>
-</a>
-        <h3>Future Projects</h3>
-        <p>
-          More exciting projects
-          coming soon.
-        </p>
-      </div>
+      <a class="card-link" href="future-projects.html">
+        <div class="card">
+          <div>
+            <h3>Future Projects</h3>
+            <p>More exciting projects coming soon.</p>
+          </div>
+          <span class="explore-text">See Roadmap →</span>
+        </div>
+      </a>
 
     </div>
   </section>
