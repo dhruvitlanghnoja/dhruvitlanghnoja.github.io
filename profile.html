@@ -1,106 +1,167 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GitHub User Profile</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #0d1117;
-            color: white;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 30px;
-        }
-        .search-box { margin-bottom: 20px; }
-        input {
-            padding: 10px;
-            border-radius: 5px;
-            border: 1px solid #30363d;
-            background: #161b22;
-            color: white;
-        }
-        button {
-            padding: 10px 15px;
-            border-radius: 5px;
-            border: none;
-            background: #238636;
-            color: white;
-            cursor: pointer;
-        }
-        .card {
-            background: #161b22;
-            border: 1px solid #30363d;
-            border-radius: 10px;
-            padding: 25px;
-            width: 320px;
-            text-align: center;
-        }
-        .card img {
-            width: 100px;
-            border-radius: 50%;
-            border: 2px solid #58a6ff;
-        }
-        .stats {
-            display: flex;
-            justify-content: space-around;
-            margin: 15px 0;
-            background: #0d1117;
-            padding: 10px;
-            border-radius: 8px;
-        }
-        .back-btn {
-            margin-top: 20px;
-            color: #58a6ff;
-            text-decoration: none;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | Dhruvit Langhnoja</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #080b16;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .profile-card {
+      background: #11182d;
+      border: 1px solid #293151;
+      border-radius: 16px;
+      padding: 35px 25px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 3px solid #60a5fa;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+    h2 { color: #60a5fa; font-size: 24px; margin-bottom: 5px; }
+    .email { color: #c084fc; font-size: 14px; margin-bottom: 20px; }
+    .info-box {
+      background: #080b16;
+      border: 1px solid #293151;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: left;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+    .info-box p { margin-bottom: 8px; }
+    .info-box p:last-child { margin-bottom: 0; }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(90deg, #2563eb, #9333ea);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    .btn-logout {
+      background: transparent;
+      border: 1px solid #ef4444;
+      color: #ef4444;
+    }
+    .btn-logout:hover { background: rgba(239, 68, 68, 0.1); }
+    .back-link {
+      display: inline-block;
+      margin-top: 15px;
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .back-link:hover { color: #60a5fa; }
+  </style>
 </head>
 <body>
 
-    <div class="search-box">
-        <input type="text" id="username" placeholder="GitHub username likhein...">
-        <button onclick="getProfile()">Search</button>
+  <div class="profile-card">
+    <!-- Loading State -->
+    <div id="loadingBox">
+      <p style="color: #cbd5e1;">Profile load ho rahi hai...</p>
     </div>
 
-    <div class="card" id="profile-card">
-        <p>Kisi bhi GitHub user ka username likhkar Search dabayein.</p>
+    <!-- Agar User Logged In Hai -->
+    <div id="profileContent" style="display: none;">
+      <img id="userPhoto" class="avatar" src="" alt="Profile Photo">
+      <h2 id="userName">User Name</h2>
+      <p id="userEmail" class="email">user@email.com</p>
+
+      <div class="info-box">
+        <p><strong>Status:</strong> <span style="color: #4ade80;">● Active Member</span></p>
+        <p><strong>Joined On:</strong> <span id="joinedDate">-</span></p>
+        <p><strong>User ID:</strong> <span id="userId" style="font-size: 11px; color: #94a3b8;">-</span></p>
+      </div>
+
+      <button id="logoutBtn" class="btn btn-logout">Logout</button>
     </div>
 
-    <!-- Wapas index.html par jaane ka link -->
-    <a href="index.html" class="back-btn">← Home Page par wapas jayein</a>
+    <!-- Agar User Logged In Nahi Hai -->
+    <div id="notLoggedIn" style="display: none;">
+      <h2 style="margin-bottom: 10px;">Login Zaroori Hai</h2>
+      <p style="color: #cbd5e1; font-size: 14px; margin-bottom: 20px;">
+        Apni profile dekhne ke liye pehle Home page par jaakar Google se login karein.
+      </p>
+      <a href="index.html" class="btn">Home Page par Login Karein</a>
+    </div>
 
-    <script>
-        async function getProfile() {
-            const user = document.getElementById('username').value;
-            const card = document.getElementById('profile-card');
-            
-            if (!user) return;
-            card.innerHTML = "<p>Loading...</p>";
+    <a href="index.html" class="back-link">← Back to Home</a>
+  </div>
 
-            const response = await fetch(`https://github.com{user}`);
-            const data = await response.json();
+  <script type="module">
+    import { initializeApp } from "https://gstatic.com";
+    import { getAuth, onAuthStateChanged, signOut } from "https://gstatic.com";
 
-            if (data.message === "Not Found") {
-                card.innerHTML = "<p>User nahi mila! Sahi username dalein.</p>";
-            } else {
-                card.innerHTML = `
-                    <img src="${data.avatar_url}" alt="Avatar">
-                    <h2>${data.name || data.login}</h2>
-                    <p>@${data.login}</p>
-                    <p>${data.bio || "Koi bio nahi hai"}</p>
-                    <div class="stats">
-                        <div><strong>${data.public_repos}</strong><br>Repos</div>
-                        <div><strong>${data.followers}</strong><br>Followers</div>
-                        <div><strong>${data.following}</strong><br>Following</div>
-                    </div>
-                    <a href="${data.html_url}" target="_blank" style="color: #58a6ff;">GitHub par dekhein</a>
-                `;
-            }
+    const firebaseConfig = {
+      apiKey: "AIzaSyAMWzXeJPhxfrMZ4wokY0F7zrzwygBrCUk",
+      authDomain: "https://firebaseapp.com",
+      projectId: "dhruvit-website",
+      storageBucket: "dhruvit-website.firebasestorage.app",
+      messagingSenderId: "40136638780",
+      appId: "1:40136638780:web:f0de43f3c0a8c5176b1e39"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const loadingBox = document.getElementById("loadingBox");
+    const profileContent = document.getElementById("profileContent");
+    const notLoggedIn = document.getElementById("notLoggedIn");
+
+    onAuthStateChanged(auth, (user) => {
+      loadingBox.style.display = "none";
+
+      if (user) {
+        profileContent.style.display = "block";
+        notLoggedIn.style.display = "none";
+
+        document.getElementById("userName").textContent = user.displayName || "Member";
+        document.getElementById("userEmail").textContent = user.email || "";
+        document.getElementById("userPhoto").src = user.photoURL || "https://placeholder.com";
+        document.getElementById("userId").textContent = user.uid;
+
+        if (user.metadata && user.metadata.creationTime) {
+          const date = new Date(user.metadata.creationTime);
+          document.getElementById("joinedDate").textContent = date.toDateString();
         }
-    </script>
+      } else {
+        profileContent.style.display = "none";
+        notLoggedIn.style.display = "block";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+      window.location.href = "index.html";
+    });
+  </script>
 
 </body>
 </html>
