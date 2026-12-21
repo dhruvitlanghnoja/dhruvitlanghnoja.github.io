@@ -208,7 +208,36 @@
       <a href="#contact">Connect</a>
     </nav>
   </header>
+    <!-- Google Login Section -->
 
+<section id="google-auth">
+
+  <h2>Welcome to Dhruvit Website</h2>
+
+  <div id="loginSection">
+    <p>Login with your Google Account</p>
+
+    <button id="loginBtn" class="btn">
+      Login with Google
+    </button>
+  </div>
+
+  <div id="userSection" style="display:none;">
+
+    <h3 id="userName"></h3>
+
+    <p id="userEmail"></p>
+
+    <button id="logoutBtn" class="btn">
+      Logout
+    </button>
+
+  </div>
+
+  <p id="authMessage" role="status"
+     aria-live="polite"></p>
+
+</section>
   <div class="hero" id="home">
     <h1>Dhruvit Langhnoja</h1>
 
@@ -387,6 +416,128 @@
     © 2026 Dhruvit Langhnoja.
     All Rights Reserved.
   </footer>
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+
+// Firebase Configuration
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAMWzXeJPhxfrMZ4wokY0F7zrzwygBrCUk",
+  authDomain: "dhruvit-website.firebaseapp.com",
+  projectId: "dhruvit-website",
+  storageBucket: "dhruvit-website.firebasestorage.app",
+  messagingSenderId: "40136638780",
+  appId: "1:40136638780:web:f0de43f3c0a8c5176b1e39"
+};
+
+// Firebase Initialize
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const provider = new GoogleAuthProvider();
+
+
+// Login Button
+
+const loginBtn =
+  document.getElementById("loginBtn");
+
+const logoutBtn =
+  document.getElementById("logoutBtn");
+
+const loginSection =
+  document.getElementById("loginSection");
+
+const userSection =
+  document.getElementById("userSection");
+
+const authMessage =
+  document.getElementById("authMessage");
+
+
+// Google Login
+
+loginBtn.addEventListener("click", async () => {
+
+  try {
+
+    await signInWithPopup(auth, provider);
+
+    authMessage.textContent = "";
+
+  } catch (error) {
+
+    authMessage.textContent =
+      "Login failed: " + error.code;
+
+  }
+
+});
+
+
+// Logout
+
+logoutBtn.addEventListener("click", async () => {
+
+  try {
+
+    await signOut(auth);
+
+    authMessage.textContent = "";
+
+  } catch (error) {
+
+    authMessage.textContent =
+      "Logout failed: " + error.code;
+
+  }
+
+});
+
+
+// User Information
+
+onAuthStateChanged(auth, (user) => {
+
+  if (user) {
+
+    loginSection.style.display = "none";
+
+    userSection.style.display = "block";
+
+    document.getElementById("userName")
+      .textContent =
+      "Welcome, " + (user.displayName || "User");
+
+    document.getElementById("userEmail")
+      .textContent =
+      "Email: " + (user.email || "Not available");
+
+  } else {
+
+    loginSection.style.display = "block";
+
+    userSection.style.display = "none";
+
+  }
+
+});
+
+</script>
 
 </body>
 </html>
