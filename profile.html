@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub User Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0d1117;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+        }
+        .search-box { margin-bottom: 20px; }
+        input {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #30363d;
+            background: #161b22;
+            color: white;
+        }
+        button {
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: none;
+            background: #238636;
+            color: white;
+            cursor: pointer;
+        }
+        .card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            padding: 25px;
+            width: 320px;
+            text-align: center;
+        }
+        .card img {
+            width: 100px;
+            border-radius: 50%;
+            border: 2px solid #58a6ff;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 15px 0;
+            background: #0d1117;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .back-btn {
+            margin-top: 20px;
+            color: #58a6ff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="search-box">
+        <input type="text" id="username" placeholder="GitHub username likhein...">
+        <button onclick="getProfile()">Search</button>
+    </div>
+
+    <div class="card" id="profile-card">
+        <p>Kisi bhi GitHub user ka username likhkar Search dabayein.</p>
+    </div>
+
+    <!-- Wapas index.html par jaane ka link -->
+    <a href="index.html" class="back-btn">← Home Page par wapas jayein</a>
+
+    <script>
+        async function getProfile() {
+            const user = document.getElementById('username').value;
+            const card = document.getElementById('profile-card');
+            
+            if (!user) return;
+            card.innerHTML = "<p>Loading...</p>";
+
+            const response = await fetch(`https://github.com{user}`);
+            const data = await response.json();
+
+            if (data.message === "Not Found") {
+                card.innerHTML = "<p>User nahi mila! Sahi username dalein.</p>";
+            } else {
+                card.innerHTML = `
+                    <img src="${data.avatar_url}" alt="Avatar">
+                    <h2>${data.name || data.login}</h2>
+                    <p>@${data.login}</p>
+                    <p>${data.bio || "Koi bio nahi hai"}</p>
+                    <div class="stats">
+                        <div><strong>${data.public_repos}</strong><br>Repos</div>
+                        <div><strong>${data.followers}</strong><br>Followers</div>
+                        <div><strong>${data.following}</strong><br>Following</div>
+                    </div>
+                    <a href="${data.html_url}" target="_blank" style="color: #58a6ff;">GitHub par dekhein</a>
+                `;
+            }
+        }
+    </script>
+
+</body>
+</html>
